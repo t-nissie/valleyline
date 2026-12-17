@@ -8,7 +8,7 @@ clone this repository and browse READEME.md through
 [Markdown Viewer](https://chromewebstore.google.com/detail/markdown-viewer/ckkdlimhmcjmikdlpkmbgfkaikojcbjk) extension
 with mathjax-switched-on. You can also use other browsers and markdown readers.
 
-Chrome: [extensions](chrome://extensions/) -> Markdown Viewer -> Details -> Options -> Settings -> Content -> mathjax
+Chrome: chrome://extensions/ -> Markdown Viewer -> Details -> Options -> Settings -> Content -> mathjax
 
 
 ## Introduction
@@ -52,7 +52,7 @@ which inherits the BFGS class in ASE.
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
 <figure>
-  <img src="latex/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
+  <img src="figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
   <figcaption>
     <strong>Figure 1.</strong>  Schematic illustration of
     the iterative optimization on a constant-$u$ sphere from the displacement vector
@@ -80,7 +80,7 @@ which may improve the reproduction of the phase transitions of BaTiO$_3$ using P
 
 
 <figure>
-  <img src="latex/four.jpg" alt="four panels of plots" width="800">
+  <img src="figures/four.jpg" alt="four panels of plots" width="800">
   <figcaption>
     <strong>Figure 2.</strong>
     Calculated valley lines for BaTiO$_3$ using the MACE-MP-0 MLIP[4]
