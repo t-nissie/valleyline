@@ -1,6 +1,6 @@
-# Valley Lines on the Potential Energy Surface around the Centrosymmetric Cubic Structure of Ferroelectric Perovskite
+# valleyline for ferroelectric perovskite oxides like BaTiO3
 
-**valleyline** traces valley lines on the potential energy surface (PES) around the centrosymmetric cubic perovskite structure,
+**valleyline** traces valley bottom lines on the potential energy surface (PES) around the centrosymmetric cubic perovskite structure,
 e.g. ferroelectric BaTiO<sub>3</sub>, using the Atomic Simulation Environment (ASE) Python library.
 
 
@@ -10,13 +10,13 @@ it is not immediately clear whether they are suitable for ferroelectric oxides l
 Ideally, one would evaluate an MLIP by performing heating-up and cooling-down molecular dynamics (MD) simulations of
 BaTiO<sub>3</sub> to determine its three phase-transition temperatures and
 temperature dependence of its lattice constants.
-However, such MD simulations with a large supercell ($8\times8\times8$ unit cells with 2,560 atoms, for example)
+However, such MD simulations with a large supercell (8 x 8 x 8 unit cells with 2,560 atoms, for example)
 are highly time-consuming, even when accelerated by GPUs.
 In this work, we implement the
 "valley line method"[1,2]
 using the Atomic Simulation Environment ASE Python library[3].
 This implementation can automatically visualize the potential energy surface (PES) around the centrosymmetric cubic structure
-along three distinct directions ($[001]$, $[110]$, and $[111]$) of distortions of ferroelectric perovskite oxides,
+along three distinct directions ([001], [110], and [111]) of distortions of ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
 
@@ -28,43 +28,43 @@ Like ASE, valleyline is released under the
 
 
 ## Installation
-Comming soon!
 
-
-## Usage
-Comming soon!
+    pip install valleyline
 
 
 ## Implementation
-**Notice:** To see mathematical symbols in this document correctly,
-clone this repository and browse READEME.md through
-[Markdown Viewer](https://chromewebstore.google.com/detail/markdown-viewer/ckkdlimhmcjmikdlpkmbgfkaikojcbjk) extension
-with mathjax-switched-on. You can also use other browsers and markdown reader extensions.
-
-Chrome: chrome://extensions/ -> Markdown Viewer -> Details -> Options -> Settings -> Content -> mathjax
-
-From the centrosymmetric cubic perovskite *AB*O<sub>3</sub>,
-let us define displacements $v_{\alpha}^{\tau}$
-of atoms $\tau$ (=$A$, $B$, O$_\text{I}$, O$_\text{II}$, O$_\text{III}$)
-in the Cartesian directions of $\alpha (=x,y,z)$.
+From the centrosymmetric cubic perovskite 𝐴𝐵O<sub>3</sub>,
+let us define displacements 𝑣<sub>𝛼</sub><sup>𝜏</sup>
+of atoms 𝜏 (=𝐴, 𝐵, O<sub>I</sub>, O<sub>II</sub>, O<sub>III</sub>)
+in the Cartesian directions of 𝛼 (=𝑥, 𝑦, 𝑧),
+under the sum rule of
+𝑣<sub>𝛼</sub><sup>𝐴</sup>+
+𝑣<sub>𝛼</sub><sup>𝐵</sup>+
+𝑣<sub>𝛼</sub><sup>O<sub>I</sub></sup>+
+𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>+
+𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>=0, for any 𝛼.
 To trace the valley lines on PES, we perform atomic-structural optimization on a
-sphere of constant radius $u=|\boldsymbol{v}|$ over a range of $u$ as depicted in Fig.1.
+sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as depicted in Fig.1.
 valleyline inherits the BFGS class in ASE
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
 <figure>
-  <img src="figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
+  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
   <figcaption>
     <strong>Figure 1.</strong>  Schematic illustration of
-    the iterative optimization on a constant-$u$ sphere from the displacement vector
-    $\boldsymbol{v}_i$ at the $i$-th iteration to
-    $\boldsymbol{v}_{i+1}$ at the $(i+1)$-th iteration.
-    $\boldsymbol{d}_\text{BFGS}$ is the step vector suggested by the original BFGS optimization method.
-    Instead, we use $\boldsymbol{d}$, obtained by projecting $\boldsymbol{d}_\text{BFGS}$ onto the
-    plane perpendicular to $\boldsymbol{v}_i$, to determine $\boldsymbol{v}_{i+1} = \boldsymbol{v}_i + \boldsymbol{d}$.
-    $\boldsymbol{v}_{i+1}$ is then slightly rescaled to fit onto the sphere.
+    the iterative optimization on a constant-𝑢 sphere from the displacement vector
+    𝒗<sub>𝑖</sub> at the 𝑖-th iteration to
+    𝒗<sub>𝑖+1</sub> at the (𝑖+1)-th iteration.
+    𝒅<sub>BFGS</sub> is the step vector suggested by the original BFGS optimization method.
+    Instead, we use 𝒅, obtained by projecting 𝒅<sub>BFGS</sub> onto the
+    plane perpendicular to 𝒗<sub>𝑖</sub>, to determine 𝒗<sub>𝑖+1</sub> = 𝒗<sub>𝑖</sub> + 𝒅.
+    𝒗<sub>𝑖+1</sub> is then slightly rescaled to fit onto the sphere.
   </figcaption>
 </figure>
+
+
+## Usage
+See files in [examples/](https://github.com/t-nissie/valleyline/tree/main/examples).
 
 
 ## Calculated valley lines with MACE MLIP
@@ -72,24 +72,24 @@ Calculated valley lines for BaTiO<sub>3</sub> using the MACE-MP-0 MLIP[4] (2024-
 without and with D3 van der Waals correction[5,6] as implemented in the
 torch-dftd Python package
 are plotted in the upper panels of Fig.2.
-Normalized displacements for $[001]$ distortion that depends on $u$ are also plotted in the bottom panels.
+Normalized displacements for [001] distortion that depends on 𝑢 are also plotted in the bottom panels.
 Without the D3 correction, the double wells seem too deep to reproduce
 the experimentally observed three structure phase transitions of BaTiO<sub>3</sub>
 because the MLIP is trained on PBE-type GGA first-principles calculations[2].
 Meanwhile, with the D3 correction, the double wells become shallower,
 which may improve the reproduction of the phase transitions of BaTiO<sub>3</sub> using PBE-based MLIPs.
 
-
 <figure>
-  <img src="figures/four.jpg" alt="four panels of plots" width="800">
+  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/four.jpg" alt="four panels of plots" width="800">
   <figcaption>
     <strong>Figure 2.</strong>
     Calculated valley lines for BaTiO<sub>3</sub> using the MACE-MP-0 MLIP[4]
     2024-01-07-mace-128-L2_epoch-199.model
     without (left) and with (right) the D3 van der Waals correction[5,6] (upper panels).
-    Normalized atomic displacements for the $[001]$ distortion are also plotted as functions of $u$ (bottom panels).
+    Normalized atomic displacements for the [001] distortion are also plotted as functions of 𝑢 (bottom panels).
   </figcaption>
 </figure>
+
 
 ## References
  1. T. Hashimoto, T. Nishimatsu, H. Mizuseki, Y. Kawazoe, A. Sasaki and Y. Ikeda:
