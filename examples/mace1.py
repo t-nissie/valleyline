@@ -3,6 +3,7 @@
 # uv run --active examples/mace1.py
 ##
 import numpy as np
+from ase.optimize.bfgs import BFGS
 from ase.filters import FrechetCellFilter
 from mace.calculators import mace_mp
 from valleyline import (
@@ -14,19 +15,20 @@ from valleyline import (
 
 symmetry=(1,0,0)
 steps = 100
+amp=0.045
 
-atoms = perovskite_with_displacements(symmetry=symmetry)
+atoms = perovskite_with_displacements(symmetry=symmetry, displacement_amplitude=amp)
 atoms.calc = mace_mp(model="medium", dispersion=True)
 
-# # 3. valley line optimization
-# if amp==0.000:
-#     optimizer =           BFGS(FrechetCellFilter(atoms))
-#     optimizer.run(fmax=0.02,steps=steps)
-#     displacements = np.array([[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]])
-
-optimizer = valleyLineBFGS(FrechetCellFilter(atoms), perovskite_scaled_centrosymmetrics, symmetry)
-optimizer.run(fmax=0.02, steps=steps)
-displacements = remove_translations(atoms, perovskite_scaled_centrosymmetrics, symmetry)
+# valley line optimization
+if amp==0.000:
+    optimizer =           BFGS(FrechetCellFilter(atoms))
+    optimizer.run(fmax=0.02,steps=steps)
+    displacements = np.array([[0,0,0], [0,0,0], [0,0,0], [0,0,0], [0,0,0]])
+else:
+    optimizer = valleyLineBFGS(FrechetCellFilter(atoms), perovskite_scaled_centrosymmetrics, symmetry)
+    optimizer.run(fmax=0.02, steps=steps)
+    displacements = remove_translations(atoms, perovskite_scaled_centrosymmetrics, symmetry)
 
 # Report the result
 norms = np.sqrt(np.sum(displacements**2, axis=0))
