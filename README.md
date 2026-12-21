@@ -69,6 +69,7 @@ https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
     Instead, we use 𝒅, obtained by projecting 𝒅<sub>BFGS</sub> onto the
     plane perpendicular to 𝒗<sub>𝑖</sub>, to determine 𝒗<sub>𝑖+1</sub> = 𝒗<sub>𝑖</sub> + 𝒅.
     𝒗<sub>𝑖+1</sub> is then slightly rescaled to fit onto the sphere.
+    This scheme is simpler than the Hessian-based scheme described in Ref.1.
   </figcaption>
 </figure>
 
