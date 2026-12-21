@@ -2,37 +2,45 @@
 requires = ["uv_build>=0.13.6,<0.14.0"]
 build-backend = "uv_build"
 
+[tool.uv.build-backend]
+source-include = [
+    "examples/bto.sh",
+    "examples/mace1.py",
+    "examples/Makefile",
+    "examples/plotvalley.gp",
+    "examples/plotvalley.pdf",
+]
+
 [project]
 name = "valleyline"
 version = "0.1.0"
-authors = [
-  { name = "Takeshi Nishimatsu", email = "t_nissie@yahoo.co.jp" },
-]
 description = "Trace valley lines on the potential energy surface (PES) around the centrosymmetric cubic perovskite structure using ASE."
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = [
-  "ase",
-]
+dependencies = ["ase"]
 license = "LGPL-3.0-or-later"
 license-files = ["LICENSE"]
 keywords = [
-  "ferroelectrics",
-  "perovskite",
-  "BaTiO3",
-  "potential-energy-surface",
-  "valley-line",
-  "ASE",
-  "MLIP",
+    "ferroelectrics",
+    "perovskite",
+    "BaTiO3",
+    "potential-energy-surface",
+    "valley-line",
+    "ASE",
+    "MLIP",
 ]
 classifiers = [
-  "Development Status :: 3 - Alpha",
-  "Intended Audience :: Science/Research",
-  "Operating System :: OS Independent",
-  "Programming Language :: Python :: 3",
-  "Topic :: Scientific/Engineering :: Chemistry",
-  "Topic :: Scientific/Engineering :: Physics",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Chemistry",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
+
+[[project.authors]]
+name = "Takeshi Nishimatsu"
+email = "t_nissie@yahoo.co.jp"
 
 [project.urls]
 Homepage =   "https://github.com/t-nissie/valleyline"
