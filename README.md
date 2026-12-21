@@ -33,7 +33,7 @@ Like ASE, valleyline is released under the
 
 
 ## Implementation
-From the centrosymmetric cubic perovskite 𝐴𝐵O<sub>3</sub>,
+As depicted in Fig.1, from the centrosymmetric cubic perovskite 𝐴𝐵O<sub>3</sub>,
 let us define displacements 𝑣<sub>𝛼</sub><sup>𝜏</sup>
 of atoms 𝜏 (=𝐴, 𝐵, O<sub>I</sub>, O<sub>II</sub>, O<sub>III</sub>)
 in the Cartesian directions of 𝛼 (=𝑥, 𝑦, 𝑧),
@@ -44,14 +44,24 @@ under the sum rule of
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>+
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>=0, for any 𝛼.
 To trace the valley lines on PES, we perform atomic-structural optimization on a
-sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as depicted in Fig.1.
+sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as depicted in Fig.2.
 valleyline inherits the BFGS class in ASE
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
 <figure>
-  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
+  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/PerovskiteStructure.jpg" alt="Figure of perovskite structure" width="300">
   <figcaption>
-    <strong>Figure 1.</strong>  Schematic illustration of
+    <strong>Figure 1.</strong> Cubic crystal structure of perovskite oxide 𝐴𝐵O<sub>3</sub>.
+    The cubic-tetragonal displacive transition accompanies atomic displacements
+    𝑣<sub>z</sub><sup>𝜏</sup> of atoms 𝜏 (=𝐴, 𝐵, O<sub>I</sub>, O<sub>II</sub>, O<sub>III</sub>)
+    indicated by arrows.
+  </figcaption>
+</figure>
+<figure>
+
+<img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
+  <figcaption>
+    <strong>Figure 2.</strong>  Schematic illustration of
     the iterative optimization on a constant-𝑢 sphere from the displacement vector
     𝒗<sub>𝑖</sub> at the 𝑖-th iteration to
     𝒗<sub>𝑖+1</sub> at the (𝑖+1)-th iteration.
@@ -71,7 +81,7 @@ See files in [examples/](https://github.com/t-nissie/valleyline/tree/main/exampl
 Calculated valley lines for BaTiO<sub>3</sub> using the MACE-MP-0 MLIP[4] (2024-01-07-mace-128-L2_epoch-199.model)
 without and with D3 van der Waals correction[5,6] as implemented in the
 torch-dftd Python package
-are plotted in the upper panels of Fig.2.
+are plotted in the upper panels of Fig.3.
 Normalized displacements for [001] distortion that depends on 𝑢 are also plotted in the bottom panels.
 Without the D3 correction, the double wells seem too deep to reproduce
 the experimentally observed three structure phase transitions of BaTiO<sub>3</sub>
@@ -82,7 +92,7 @@ which may improve the reproduction of the phase transitions of BaTiO<sub>3</sub>
 <figure>
   <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/four.jpg" alt="four panels of plots" width="800">
   <figcaption>
-    <strong>Figure 2.</strong>
+    <strong>Figure 3.</strong>
     Calculated valley lines for BaTiO<sub>3</sub> using the MACE-MP-0 MLIP[4]
     2024-01-07-mace-128-L2_epoch-199.model
     without (left) and with (right) the D3 van der Waals correction[5,6] (upper panels).
