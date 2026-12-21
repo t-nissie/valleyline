@@ -44,7 +44,7 @@ under the sum rule of
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>+
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>=0, for any 𝛼.
 To trace the valley lines on PES, we perform atomic-structural optimization on a
-sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as depicted in Fig.2.
+sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as illustrated in Fig.2.
 valleyline inherits the BFGS class in ASE
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
