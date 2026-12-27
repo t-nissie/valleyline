@@ -19,6 +19,7 @@ This implementation can automatically visualize the potential energy surface (PE
 along three distinct directions ([001], [110], and [111]) of distortions of ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
+You can ask DeepWiki: https://deepwiki.com/t-nissie/valleyline
 
 ## Copyright and License
 Copyright &#169; 2026 Takeshi Nishimatsu
