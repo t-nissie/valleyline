@@ -14,19 +14,18 @@ However, such MD simulations with a large supercell (8 x 8 x 8 unit cells with 2
 are highly time-consuming, even when accelerated by GPUs.
 In this work, we implement the
 "valley line method"[1,2]
-using the Atomic Simulation Environment ASE Python library[3].
-This implementation can automatically visualize the potential energy surface (PES) around the centrosymmetric cubic structure
-along three distinct directions ([001], [110], and [111]) of distortions of ferroelectric perovskite oxides,
+using the Atomic Simulation Environment (ASE) Python library[3].
+As illustrated by the thick solid lines in Fig.1, a valley line is defined as the
+minimum-energy path (valley bottom) on the potential energy surface (PES) connecting the
+centrosymmetric cubic saddle point to the ferroelectric energy minima as the amplitude of atomic displacements increases.
+Around the cubic structure (Fig. 1(a)), the valley line initially follows the eigenvector direction of
+the unstable Γ<sub>15</sub> soft mode (dashed line) at small displacements,
+and subsequently curves toward the global minima at larger displacements and non-zero strains.
+This implementation automatically traces and visualizes these valley lines along
+three distinct directions ([001], [110], and [111])) of polar distortions in ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
-You can ask DeepWiki: https://deepwiki.com/t-nissie/valleyline
-
-## Copyright and License
-Copyright &#169; 2026 Takeshi Nishimatsu
-
-Like ASE, valleyline is released under the
-[GNU Lesser General Public License](http://www.gnu.org/licenses/lgpl-3.0.html) (LGPL).
-
+You can also ask DeepWiki: https://deepwiki.com/t-nissie/valleyline
 
 ## Installation
 
@@ -42,7 +41,7 @@ under the sum rule of
 𝑣<sub>𝛼</sub><sup>𝐴</sup>+
 𝑣<sub>𝛼</sub><sup>𝐵</sup>+
 𝑣<sub>𝛼</sub><sup>O<sub>I</sub></sup>+
-𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>+
+𝑣<sub>𝛼</sub><sup>O<sub>II</sub></sup>+
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>=0, for any 𝛼.
 To trace the valley lines on PES, we perform atomic-structural optimization on a
 sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as illustrated in Fig.2.
@@ -52,13 +51,13 @@ https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 <figure>
   <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/perovskite-contours.jpg" alt="Figure of perovskite structures and contours">
   <figcaption>
-    <strong>Figure 1.</strong> Potential energy surfaces for zone-center distortions of a
+    <strong>Figure 1.</strong> Potential energy surfaces (PES) for zone-center distortions of a
     ferroelectric 𝐴𝐵O<sub>3</sub> perovskite on a two-dimensional subspace
     (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>) of atomic-displacement space of
     (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>,
     𝑣<sub>𝑧</sub><sup>O<sub>I</sub></sup>,
     𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>,
-    𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>).
+    𝑣<sub>𝑧</sub><sup>O<sub>III</sub></sup>).
     (a) Schematic contour plot for atomic displacements from the
     centrosymmetric cubic structure (b), strain 𝑒<sub>𝑧𝑧</sub>=0, is compared to
     (c) that from the tetragonal structure (d), 𝑒<sub>𝑧𝑧</sub> > 0.
@@ -111,6 +110,13 @@ which may improve the reproduction of the phase transitions of BaTiO<sub>3</sub>
     Normalized atomic displacements for the [001] distortion are also plotted as functions of 𝑢 (bottom panels).
   </figcaption>
 </figure>
+
+
+## Copyright and License
+Copyright &#169; 2026 Takeshi Nishimatsu
+
+Like ASE, valleyline is released under the
+[GNU Lesser General Public License](http://www.gnu.org/licenses/lgpl-3.0.html) (LGPL).
 
 
 ## References
