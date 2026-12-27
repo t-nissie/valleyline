@@ -1,4 +1,4 @@
-#!/usr/bin/env gnuplot -c
+#!/usr/bin/env -S gnuplot -c
 # Examples:
 #   ../plotvalley.gp -39.97698974609375 "2024-01-07-mace-128-L2_epoch-199.model"
 #   ../plotvalley.gp -41.27811186081246 "2024-01-07-mace-128-L2_epoch-199.model
