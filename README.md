@@ -3,6 +3,10 @@
 **valleyline** traces valley bottom lines on the potential energy surface (PES) around the centrosymmetric cubic perovskite structure,
 e.g. ferroelectric BaTiO<sub>3</sub>, using the Atomic Simulation Environment (ASE) Python library.
 
+* GitHub: https://github.com/t-nissie/valleyline
+* PyPI: https://pypi.org/project/valleyline/
+* DeepWiki: https://deepwiki.com/t-nissie/valleyline
+
 
 ## Introduction
 While machine-learning interatomic potentials (MLIPs) are gaining popularity,
@@ -25,7 +29,27 @@ This implementation automatically traces and visualizes these valley lines along
 three distinct directions ([001], [110], and [111])) of polar distortions in ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
-You can also ask DeepWiki: https://deepwiki.com/t-nissie/valleyline
+<figure>
+  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/perovskite-contours.jpg" alt="Figure of perovskite structures and contours">
+  <figcaption>
+    <strong>Figure 1.</strong> Potential energy surfaces (PES) for zone-center distortions of a
+    ferroelectric 𝐴𝐵O<sub>3</sub> perovskite on a two-dimensional subspace
+    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>) of atomic-displacement space of
+    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>I</sub></sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>III</sub></sup>).
+    (a) Schematic contour plot for atomic displacements from the
+    centrosymmetric cubic structure (b), strain 𝑒<sub>𝑧𝑧</sub>=0, is compared to
+    (c) that from the tetragonal structure (d), 𝑒<sub>𝑧𝑧</sub> > 0.
+    Thick solid lines are the valley lines for fixed 𝑒<sub>𝑧𝑧</sub>=0 or  𝑒<sub>𝑧𝑧</sub> > 0.
+    Dashed lines show the direction of the Γ<sub>15</sub> soft-mode eigenvector at zero strain.
+    Note that the direction is tangential to the valley line at 𝑣<sub>𝑧</sub><sup>𝜏</sup>=0 for 𝑒<sub>𝑧𝑧</sub>=0,
+    but this is not the case for 𝑒<sub>𝑧𝑧</sub>≠0.
+  </figcaption>
+</figure>
+<figure>
+
 
 ## Installation
 
@@ -47,27 +71,6 @@ To trace the valley lines on PES, we perform atomic-structural optimization on a
 sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as illustrated in Fig.2.
 valleyline inherits the BFGS class in ASE
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
-
-<figure>
-  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/perovskite-contours.jpg" alt="Figure of perovskite structures and contours">
-  <figcaption>
-    <strong>Figure 1.</strong> Potential energy surfaces (PES) for zone-center distortions of a
-    ferroelectric 𝐴𝐵O<sub>3</sub> perovskite on a two-dimensional subspace
-    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>) of atomic-displacement space of
-    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>,
-    𝑣<sub>𝑧</sub><sup>O<sub>I</sub></sup>,
-    𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>,
-    𝑣<sub>𝑧</sub><sup>O<sub>III</sub></sup>).
-    (a) Schematic contour plot for atomic displacements from the
-    centrosymmetric cubic structure (b), strain 𝑒<sub>𝑧𝑧</sub>=0, is compared to
-    (c) that from the tetragonal structure (d), 𝑒<sub>𝑧𝑧</sub> > 0.
-    Thick solid lines are the valley lines for fixed 𝑒<sub>𝑧𝑧</sub>=0 or  𝑒<sub>𝑧𝑧</sub> > 0.
-    Dashed lines show the direction of the Γ<sub>15</sub> soft-mode eigenvector at zero strain.
-    Note that the direction is tangential to the valley line at 𝑣<sub>𝑧</sub><sup>𝜏</sup>=0 for 𝑒<sub>𝑧𝑧</sub>=0,
-    but this is not the case for 𝑒<sub>𝑧𝑧</sub>≠0.
-  </figcaption>
-</figure>
-<figure>
 
 <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
   <figcaption>
