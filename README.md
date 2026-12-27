@@ -50,12 +50,22 @@ valleyline inherits the BFGS class in ASE
 https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
 <figure>
-  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/PerovskiteStructure.jpg" alt="Figure of perovskite structure" width="300">
+  <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/perovskite-contours.jpg" alt="Figure of perovskite structures and contours">
   <figcaption>
-    <strong>Figure 1.</strong> Cubic crystal structure of perovskite oxide 𝐴𝐵O<sub>3</sub>.
-    The cubic-tetragonal displacive transition accompanies atomic displacements
-    𝑣<sub>z</sub><sup>𝜏</sup> of atoms 𝜏 (=𝐴, 𝐵, O<sub>I</sub>, O<sub>II</sub>, O<sub>III</sub>)
-    indicated by arrows.
+    <strong>Figure 1.</strong> Potential energy surfaces for zone-center distortions of a
+    ferroelectric 𝐴𝐵O<sub>3</sub> perovskite on a two-dimensional subspace
+    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>) of atomic-displacement space of
+    (𝑣<sub>𝑧</sub><sup>𝐴</sup>, 𝑣<sub>𝑧</sub><sup>𝐵</sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>I</sub></sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>,
+    𝑣<sub>𝑧</sub><sup>O<sub>II</sub></sup>).
+    (a) Schematic contour plot for atomic displacements from the
+    centrosymmetric cubic structure (b), strain 𝑒<sub>𝑧𝑧</sub>=0, is compared to
+    (c) that from the tetragonal structure (d), 𝑒<sub>𝑧𝑧</sub> > 0.
+    Thick solid lines are the valley lines for fixed 𝑒<sub>𝑧𝑧</sub>=0 or  𝑒<sub>𝑧𝑧</sub> > 0.
+    Dashed lines show the direction of the Γ<sub>15</sub> soft-mode eigenvector at zero strain.
+    Note that the direction is tangential to the valley line at 𝑣<sub>𝑧</sub><sup>𝜏</sup>=0 for 𝑒<sub>𝑧𝑧</sub>=0,
+    but this is not the case for 𝑒<sub>𝑧𝑧</sub>≠0.
   </figcaption>
 </figure>
 <figure>
