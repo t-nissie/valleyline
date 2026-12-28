@@ -9,7 +9,7 @@ for s in '1,0,0' '1,1,0' '1,1,1'; do
         base="bto.$ss-$amp"
         echo $ss $amp
         sed -e s/0\.045/$amp/ -e s/1,0,0/$s/ mace1.py > $base.py
-        python $base.py > $base.log
+        PYTHONPATH=../src/ python $base.py > $base.log
         grep valley: $base.log | sed s/^valley:// >> $datafile
     done
     echo '' >> $datafile

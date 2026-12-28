@@ -115,6 +115,21 @@ which may improve the reproduction of the phase transitions of BaTiO<sub>3</sub>
 </figure>
 
 
+## Development of valleyline
+You can `uv run` one-shot constant-𝑢 optimization
+with  [examples/mace1.py](https://github.com/t-nissie/valleyline/blob/main/examples/mace1.py).
+See also [pyproject.toml](https://github.com/t-nissie/valleyline/blob/main/pyproject.toml).
+
+    git clone git@github.com:t-nissie/valleyline.git
+    cd valleyline
+    uv run python examples/mace1.py
+
+Build and upload the packages. You may need a token in `~/.pypirc`.
+
+    python3 -m build
+    python3 -m twine upload --repository pypi dist/valleyline-0.2.0*
+
+
 ## Copyright and License
 Copyright &#169; 2026 Takeshi Nishimatsu
 
