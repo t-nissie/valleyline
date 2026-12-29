@@ -122,7 +122,7 @@ See also [pyproject.toml](https://github.com/t-nissie/valleyline/blob/main/pypro
 
     git clone git@github.com:t-nissie/valleyline.git
     cd valleyline
-    uv run python examples/mace1.py
+    uv run --with ase --with 'torch<=2.13' --with 'torch-dftd>=0.5.3' --with 'mace-torch>=0.3.17' python examples/mace1.py
 
 Build and upload the packages. You may need a token in `~/.pypirc`.
 

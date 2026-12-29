@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-# Prepare venv of mace, activate the venv, then
-# uv run --active examples/mace1.py
+# Usage: cd ..; uv run --with ase --with 'torch<=2.13' --with 'torch-dftd>=0.5.3' --with 'mace-torch>=0.3.17' python examples/mace1.py
 ##
 import numpy as np
 from ase.optimize.bfgs import BFGS
@@ -42,3 +41,6 @@ eta_x = displacements[:, 0] / np.linalg.norm(displacements[:, 0])
 print(gamma)
 # valley: u E eta_A_x eta_B_x eta_O_I_x eta_O_II_x eta_O_III_x a b c alpha beta gamma
 print("valley:", u, atoms.get_potential_energy(), *eta_x, *atoms.cell.cellpar())
+#Local variables:
+#  compile-command: "cd ..; uv run --with ase --with 'torch<=2.13' --with 'torch-dftd>=0.5.3' --with 'mace-torch>=0.3.17' python examples/mace1.py"
+#End:
