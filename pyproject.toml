@@ -4,11 +4,12 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 source-include = [
+    "examples/Makefile",
+    "examples/README.md",
     "examples/bto.sh",
     "examples/mace1.py",
-    "examples/Makefile",
     "examples/plotvalley.gp",
-    "examples/plotvalley.pdf",
+    "examples/plotvalley.jpg",
 ]
 
 [project]
