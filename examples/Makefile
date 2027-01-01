@@ -5,4 +5,4 @@ plotvalley.eps: plotvalley.gp bto.dat Makefile
 bto.dat:
 	./bto.sh
 clean:
-	rm -f *.log bto*.py *dat *.eps
+	rm -f *.log bto*.py *dat *.eps *.pdf
