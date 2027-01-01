@@ -1,8 +1,9 @@
 #!/usr/bin/env -S gnuplot -c
 # Examples:
-#   ../plotvalley.gp -39.97698974609375 "2024-01-07-mace-128-L2_epoch-199.model"
-#   ../plotvalley.gp -41.27811186081246 "2024-01-07-mace-128-L2_epoch-199.model
-#   with D3 van der Waals correction"
+#   ../plotvalley.gp -39.97698974609375 "2024-01-07-mace-128-L2_epoch-199.model" ""
+#   ../plotvalley.gp -41.27811186081246 "2024-01-07-mace-128-L2_epoch-199.model" "with D3 van der Waals correction"
+#   ../plotvalley.gp -41.29250337175599 "2023-12-03-mace-128-L1_epoch-199.model" "with D3 van der Waals correction"
+#   magick -density 240 plotvalley.pdf plotvalley.jpg
 ## 
 eng= ARG1 + 0.0
 set terminal postscript eps enhanced color 'Times-Roman,18'
