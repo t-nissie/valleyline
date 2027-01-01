@@ -19,14 +19,17 @@ are highly time-consuming, even when accelerated by GPUs.
 In this work, we implement the
 "valley line method"[1,2]
 using the Atomic Simulation Environment (ASE) Python library[3].
-As illustrated by the thick solid lines in Fig.1, a valley line is defined as the
+As illustrated by the thick solid lines in Fig.1(a), a valley line is defined as the
 minimum-energy path (valley bottom) on the potential energy surface (PES) connecting the
-centrosymmetric cubic saddle point to the ferroelectric energy minima as the amplitude of atomic displacements increases.
-Around the cubic structure (Fig. 1(a)), the valley line initially follows the eigenvector direction of
+centrosymmetric cubic saddle point to the ferroelectric energy minima as the
+amplitude of atomic displacements and crystal deformation increases.
+Around the cubic structure, the valley line initially follows the eigenvector direction of
 the unstable Γ<sub>15</sub> soft mode (dashed line) at small displacements,
 and subsequently curves toward the global minima at larger displacements and non-zero strains.
+If the crystal is slightly elongated,
+the minima may get deeper and far from the origin as illustrated in Fig.1(c,d).
 This implementation automatically traces and visualizes these valley lines along
-three distinct directions ([001], [110], and [111])) of polar distortions in ferroelectric perovskite oxides,
+the distinct directions ([001], [110], and [111])) of polar distortions in ferroelectric perovskite oxides,
 enabling a quick preliminary assessment of an MLIP's applicability.
 
 <figure>
@@ -48,8 +51,6 @@ enabling a quick preliminary assessment of an MLIP's applicability.
     but this is not the case for 𝑒<sub>𝑧𝑧</sub>≠0.
   </figcaption>
 </figure>
-<figure>
-
 
 ## Installation
 
@@ -57,7 +58,7 @@ enabling a quick preliminary assessment of an MLIP's applicability.
 
 
 ## Implementation
-As depicted in Fig.1, from the centrosymmetric cubic perovskite 𝐴𝐵O<sub>3</sub>,
+As depicted in Fig.1(b), from the centrosymmetric cubic perovskite 𝐴𝐵O<sub>3</sub>,
 let us define displacements 𝑣<sub>𝛼</sub><sup>𝜏</sup>
 of atoms 𝜏 (=𝐴, 𝐵, O<sub>I</sub>, O<sub>II</sub>, O<sub>III</sub>)
 in the Cartesian directions of 𝛼 (=𝑥, 𝑦, 𝑧),
@@ -69,8 +70,7 @@ under the sum rule of
 𝑣<sub>𝛼</sub><sup>O<sub>III</sub></sup>=0, for any 𝛼.
 To trace the valley lines on PES, we perform atomic-structural optimization on a
 sphere of constant radius 𝑢=|𝒗| over a range of 𝑢 as illustrated in Fig.2.
-valleyline inherits the BFGS class in ASE
-https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
+**valleyline** inherits the [BFGS class in ASE](https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads).
 
 <img src="https://github.com/t-nissie/valleyline/raw/refs/heads/main/figures/largesphere.jpg" alt="Figure of a sphere and vector" width="300">
   <figcaption>
@@ -89,6 +89,10 @@ https://gitlab.com/ase/ase/-/tree/master/ase/optimize?ref_type=heads .
 
 ## Usage
 See files in [examples/](https://github.com/t-nissie/valleyline/tree/main/examples).
+
+### Applications
+* Quick assessment of an MLIP's applicability to ferroelectric perovskite oxides
+* Helping parameter determination for [feram MD simulator](https://loto.sourceforge.net/feram/)
 
 
 ## Calculated valley lines with MACE MLIP
@@ -122,7 +126,7 @@ See also [pyproject.toml](https://github.com/t-nissie/valleyline/blob/main/pypro
 
     git clone git@github.com:t-nissie/valleyline.git
     cd valleyline
-    uv run --with ase --with 'torch<=2.13' --with 'torch-dftd>=0.5.3' --with 'mace-torch>=0.3.17' python examples/mace1.py
+    uv run --with 'torch<=2.13' --with 'torch-dftd>=0.5.3' --with 'mace-torch>=0.3.17' python examples/mace1.py
 
 Build and upload the packages. You may need a token in `~/.pypirc`.
 
